@@ -1566,37 +1566,5 @@ body:not(.no-role) .welcome{display:none}
   });
 })();
 </script>
-
-    if (error){
-      err.textContent = error.message;
-      btn.disabled = false; btn.textContent = 'Daftar Sekarang';
-      return;
-    }
-
-    if (data.user){
-      if (regRole === 'seller'){
-        var { data: claimed, error: claimErr } = await sb.rpc('verify_and_claim_seller_code', {
-          input_code: sellerCode,
-          user_id: data.user.id
-        });
-        if (claimErr || !claimed){
-          err.textContent = 'Kode Akses Sekolah gagal diklaim atau sudah dipakai akun lain.';
-          btn.disabled = false; btn.textContent = 'Daftar Sekarang';
-          return;
-        }
-      }
-
-      var prefix = regRole === 'seller' ? 'KTN-' : 'JJN-';
-      var memberCode = prefix + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random()*9000);
-      var { error: pErr } = await sb.from('profiles').insert({
-        id: data.user.id,
-        role: regRole,
-        full_name: fullName,
-        member_code: memberCode,
-        school_info: regRole === 'buyer' ? school : 'Kantin Sekolah',
-        phone: phone,
-        balance: 0
-      });
-</script>
 </body>
 </html>
