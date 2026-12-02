@@ -24,6 +24,20 @@ document.addEventListener('DOMContentLoaded', () => {
   new MutationObserver(cleanStudentHistory).observe(document.body, { childList: true, subtree: true, attributes: true });
 });
   </script>
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const cleanStudentHistory = () => {
+    const accountPage = document.getElementById('page-account');
+    if (!accountPage || accountPage.hidden) return;
+    accountPage.querySelectorAll('*').forEach(el => {
+      if (el.children.length === 0 && el.textContent.includes(' - Pembeli:')) {
+        el.textContent = el.textContent.split(' - Pembeli:')[0];
+      }
+    });
+  };
+  new MutationObserver(cleanStudentHistory).observe(document.body, { childList: true, subtree: true, attributes: true });
+});
+  </script>
 <style>
 :root{
   --terra:#D98A6C; --terra-deep:#C26E4F; --on-terra:#2B1409;
