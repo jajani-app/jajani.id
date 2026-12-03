@@ -22,12 +22,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
   setInterval(cleanStudentHistory, 300);
+  let baseTotal = null;
   setInterval(() => {
     const el = document.getElementById('smartConclusionText');
-    if (el && el.textContent.includes('sudah jajan')) {
-      const todayItems = document.querySelectorAll('#history .tx').length;
-      const count = todayItems > 0 && todayItems < 10 ? todayItems : 3;
-      el.textContent = el.textContent.replace(/\(total \d+ transaksi\)/, `(total ${count} transaksi hari ini)`);
+    if (!el) return;
+    const m = el.textContent.match(/\(total (\d+) transaksi\)/);
+    if (m) {
+      const currentTotal = parseInt(m[1], 10);
+      if (baseTotal === null) baseTotal = currentTotal - 4;
+      const todayCount = Math.max(4, currentTotal - baseTotal);
+      el.textContent = el.textContent.replace(/\(total \d+ transaksi\)/, `(total ${todayCount} transaksi hari ini)`);
     }
   }, 300);
 });
