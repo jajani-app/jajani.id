@@ -23,23 +23,9 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   setInterval(cleanStudentHistory, 300);
   let lastSpent = null;
-  let todayTxCount = 4;
   setInterval(() => {
     const el = document.getElementById('smartConclusionText');
-    const spentEl = document.getElementById('spentTodayVal');
-    if (!el || !spentEl) return;
-
-    const currentSpent = parseInt(spentEl.textContent.replace(/\D/g, ''), 10) || 0;
-    if (lastSpent === null && currentSpent > 0) {
-      lastSpent = currentSpent;
-    } else if (lastSpent !== null && currentSpent > lastSpent) {
-      todayTxCount += 1;
-      lastSpent = currentSpent;
-    }
-
-    if (el.textContent.includes('sudah jajan')) {
-      el.textContent = el.textContent.replace(/\(total \d+ transaksi.*?\)/, `(total ${todayTxCount} transaksi hari ini)`);
-    }
+    if (el) el.textContent = el.textContent.replace(/\s*\(total \d+ transaksi.*?\)/, '');
   }, 300);
 });
 </script>
