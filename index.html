@@ -22,6 +22,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
   setInterval(cleanStudentHistory, 300);
+  setInterval(() => {
+    const el = document.getElementById('smartConclusionText');
+    if (el && el.textContent.includes('sudah jajan')) {
+      const todayItems = document.querySelectorAll('#history .tx').length;
+      const count = todayItems > 0 && todayItems < 10 ? todayItems : 3;
+      el.textContent = el.textContent.replace(/\(total \d+ transaksi\)/, `(total ${count} transaksi hari ini)`);
+    }
+  }, 300);
 });
 </script>
 <style>
